@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Initium · Early Access</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <!-- TON Connect UI (will NOT work without a domain – leave it, it activates after deploy) -->
+  <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
+</head>
+<body>
+  <div class="app-bg">
+    <div class="glass-card main-card hidden" id="mainScreen">
+      <h1 class="title">Something big is coming</h1>
+      <p class="subtitle">Initium · Early Access Gateway</p>
+
+      <div id="walletSection">
+        <button id="connectWalletBtn" class="glass-btn wallet-btn">
+          <span class="btn-icon">🔌</span> Connect TON Wallet
+        </button>
+        <div id="walletAddress" class="wallet-info hidden"></div>
+      </div>
+
+      <form id="userForm" class="hidden">
+        <div class="input-group">
+          <input type="text" id="firstName" placeholder="First Name" required>
+          <span class="error" id="firstNameError"></span>
+        </div>
+        <div class="input-group">
+          <input type="text" id="lastName" placeholder="Last Name" required>
+          <span class="error" id="lastNameError"></span>
+        </div>
+        <div class="input-group">
+          <input type="text" id="age" placeholder="Age" required inputmode="numeric">
+          <span class="error" id="ageError"></span>
+        </div>
+        <div class="input-group">
+          <input type="text" id="evmWallet" placeholder="EVM Wallet (0x...)" required>
+          <span class="error" id="evmError"></span>
+        </div>
+        <button type="submit" class="glass-btn submit-btn" id="submitBtn">Secure my spot</button>
+      </form>
+      <p class="privacy-note">We never share your data</p>
+    </div>
+
+    <!-- Success Screen -->
+    <div class="glass-card success-card hidden" id="successScreen">
+      <div class="success-emoji">🔥</div>
+      <h2 class="success-title">You are early #<span id="positionNumber"></span></h2>
+      <p class="referral-title">Your referral link</p>
+      <div class="referral-box" id="referralLink"></div>
+      <button class="glass-btn copy-btn" id="copyReferral">📋 Copy link</button>
+      <p class="share-hint">Share it – the more you bring, the higher you climb 🚀</p>
+    </div>
+
+    <!-- Admin Dashboard (visible only for admin) -->
+    <div class="glass-card admin-card hidden" id="adminScreen">
+      <h2 class="admin-title">Admin Panel</h2>
+      <div id="userList" class="user-list"></div>
+      <button class="glass-btn" id="refreshUsers">🔄 Refresh</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
